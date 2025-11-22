@@ -1,0 +1,51 @@
+
+<!-- Contenido -->
+<div class="container-fluid py-4">
+  <div class="row">
+    <div class="col-12">
+      <!-- Menu 1 -->
+      <div *ngIf="menuActivo === 'menu1'" class="fade-in">
+        <h2 class="mb-4"><i class="bi bi-speedometer2 text-primary me-2"></i> Dashboard</h2>
+        <div class="row g-4">
+          <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-clipboard-check text-success fs-1 mb-2"></i>
+                <h5 class="fw-bold">Muestras Recibidas</h5>
+                <h3 class="text-success">248</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-hourglass-split text-warning fs-1 mb-2"></i>
+                <h5 class="fw-bold">En Proceso</h5>
+                <h3 class="text-warning">32</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-check-circle text-primary fs-1 mb-2"></i>
+                <h5 class="fw-bold">Completados Hoy</h5>
+                <h3 class="text-primary">87</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-people text-info fs-1 mb-2"></i>
+                <h5 class="fw-bold">Pacientes</h5>
+                <h3 class="text-info">1,204</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+    </div>
+  </div>
+</div>
