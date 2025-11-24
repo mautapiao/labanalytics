@@ -2,14 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
-import { HttpClientModule } from '@angular/common/http';
 import { UsuarioService } from '../../services/usuario.service';
 import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-recuperar-password',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, HttpClientModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './recuperar-password.component.html',
   styleUrl: './recuperar-password.component.scss'
 })
@@ -87,7 +86,7 @@ export class RecuperarPasswordComponent implements OnInit {
       // email NO encontrado status 404
       error: (error) => {
         this.isSubmitting = false;
-        
+
         if (error.status === 404) {
           // email no existe en la db backend
           Swal.fire({
@@ -134,7 +133,7 @@ export class RecuperarPasswordComponent implements OnInit {
 
   getErrorMessage(controlName: string): string {
     const control = this.recuperarForm.get(controlName);
-    
+
     if (control?.hasError('required')) {
       return 'El correo electrónico es obligatorio';
     }
@@ -144,7 +143,7 @@ export class RecuperarPasswordComponent implements OnInit {
     if (control?.hasError('maxlength')) {
       return 'El correo no debe exceder 150 caracteres';
     }
-    
+
     return '';
   }
 }

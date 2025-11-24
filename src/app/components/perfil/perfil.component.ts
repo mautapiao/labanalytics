@@ -1,8 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
-import { HttpClientModule } from '@angular/common/http';
 import { AuthService } from '../../services/auth.service';
 import { UsuarioService } from '../../services/usuario.service';
 import { ActualizarPerfil, Usuario } from '../../models/usuario.model';
@@ -11,27 +9,29 @@ import Swal from 'sweetalert2';
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, HttpClientModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './perfil.component.html',
   styleUrl: './perfil.component.scss'
 })
 export class PerfilComponent implements OnInit {
   perfilForm!: FormGroup;
-  
+
   isLoading = true;
   isSubmitting = false;
-  
+
   usuarioActual: Usuario | null = null;
 
+  // Inyecta los servicios necesarios y al iniciar el componente
+  // inicializa los formularios y carga los datos del usuario.
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
     private usuarioService: UsuarioService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-    this.inicializarFormularios();
-    this.cargarDatosUsuario();
+    this.inicializarFormularios(); // Crea y configura los formularios
+    this.cargarDatosUsuario();     // Obtiene y carga la información del usuario
   }
 
   inicializarFormularios(): void {
@@ -93,7 +93,7 @@ export class PerfilComponent implements OnInit {
   }
 
   cargarFormulario(usuario: Usuario): void {
-  
+
 
     // Cargar datos en el formulario
     this.perfilForm.patchValue({
@@ -108,11 +108,13 @@ export class PerfilComponent implements OnInit {
     });
   }
 
+  // Ese método es un getter que devuelve los controls del formulario
+  //  para poder acceder a ellos de forma más corta y sencilla desde el HTML.
   get f() {
     return this.perfilForm.controls;
   }
 
-onSubmitPerfil(): void {
+  onSubmitPerfil(): void {
     if (this.perfilForm.invalid) {
       this.perfilForm.markAllAsTouched();
       Swal.fire({
@@ -160,15 +162,15 @@ onSubmitPerfil(): void {
       materno: this.f['materno'].value?.trim() || null
     };
 
-    console.log('📤 Enviando al backend:', datosActualizados);
+    console.log('Enviando al backend:', datosActualizados);
 
     this.usuarioService.actualizarPerfil(this.usuarioActual!.id!, datosActualizados).subscribe({
       next: (usuarioActualizado) => {
         this.isSubmitting = false;
         this.usuarioActual = usuarioActualizado;
-        
-        console.log('✅ Respuesta del backend:', usuarioActualizado);
-        
+
+        console.log('Respuesta del backend:', usuarioActualizado);
+
         Swal.fire({
           icon: 'success',
           title: '¡Perfil Actualizado!',
@@ -188,16 +190,16 @@ onSubmitPerfil(): void {
       },
       error: (error) => {
         this.isSubmitting = false;
-        console.error('❌ Error al actualizar:', error);
-        
+        console.error('Error al actualizar:', error);
+
         let mensajeError = 'No se pudieron actualizar los datos';
-        
+
         if (error.error?.message) {
           mensajeError = error.error.message;
         } else if (typeof error.error === 'string') {
           mensajeError = error.error;
         }
-        
+
         Swal.fire({
           icon: 'error',
           title: 'Error al Actualizar',
@@ -222,14 +224,21 @@ onSubmitPerfil(): void {
   }
 
 
+
+  // Verifica si un control del formulario tiene un error específico
+  // y solo lo muestra si el usuario ya interactuó con él (dirty o touched).
+  // touched a entrar o salir del campo , el usuario interactuo con el input
+  // dirty al cambiar el valor, el usuario modificó el contenido
   hasError(controlName: string, errorType: string): boolean {
     const control = this.perfilForm.get(controlName);
     return !!(control?.hasError(errorType) && (control?.dirty || control?.touched));
   }
 
+  // Devuelve el mensaje de error correspondiente según la validación
+  // que falle en el control (required, maxlength, etc.).
   getErrorMessage(controlName: string): string {
     const control = this.perfilForm.get(controlName);
-    
+
     if (control?.hasError('required')) {
       return 'Este campo es obligatorio';
     }
@@ -237,8 +246,16 @@ onSubmitPerfil(): void {
       const maxLength = control.errors?.['maxlength'].requiredLength;
       return `No debe exceder ${maxLength} caracteres`;
     }
-    
+
     return '';
   }
+
+  /**
+   *  uso de comillas 
+   * ' comilla simple string simples ej: return 'Este campo es obligatorio';
+   * " comilla doble string simples /json ej: ts const saludo = "Hola";
+   * ` backtick string con variables y multilinea ej:  return `No debe exceder ${maxLength} caracteres`;
+   **/
+
 }
 

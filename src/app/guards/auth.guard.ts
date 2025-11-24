@@ -11,10 +11,6 @@ import { AuthService } from '../services/auth.service';
 // info guards:
 // https://angular.dev/guide/routing/route-guards
 
-//export const authGuard: CanActivateFn = (route, state) => {
-//  return true;
-//};
-
 // Guard para rutas PÚBLICAS (login, home)
 // Si está logueado redirige a /clinica
 export const publicGuard = () => {

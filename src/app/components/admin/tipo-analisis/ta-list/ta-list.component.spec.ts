@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AnalisisComponent } from './analisis.component';
+import { TaListComponent } from './ta-list.component';
 
-describe('AnalisisComponent', () => {
-  let component: AnalisisComponent;
-  let fixture: ComponentFixture<AnalisisComponent>;
+describe('TaListComponent', () => {
+  let component: TaListComponent;
+  let fixture: ComponentFixture<TaListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AnalisisComponent]
+      imports: [TaListComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(AnalisisComponent);
+    fixture = TestBed.createComponent(TaListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { environment } from '../environments/environment';
 import { Usuario, RegistroUsuario, ActualizarPerfil } from '../models/usuario.model';
 
@@ -10,7 +10,7 @@ import { Usuario, RegistroUsuario, ActualizarPerfil } from '../models/usuario.mo
 export class UsuarioService {
   private apiUrl = `${environment.apiBaseUrl}/usuarios`;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {} // es el servicio que hace peticiones HTTP
 
   registrarUsuario(usuario: RegistroUsuario): Observable<Usuario> {
     // Preparar el objeto para enviar al backend 
@@ -50,5 +50,38 @@ export class UsuarioService {
     // Uso PATCH en el endpoint /perfil
     return this.http.patch<Usuario>(`${this.apiUrl}/${id}/perfil`, datos, { headers });
   }
+
+ // ======================================================================
+  // MÉTODOS CRUD 
+  // ======================================================================
+
+  // [GET] Obtiene todos los registros desde el backend
+  // UI → TipoAnalisisService.getAll() → GET /api/tipo-analisis → JSON[] 
+  getAll(): Observable<Usuario[]> {
+    // return this.http.get<Usuario[]>(this.apiUrl);
+    return this.http.get<any>(this.apiUrl).pipe(
+      map(response => response._embedded?.usuarioModelList || [])
+    );
+  }
+
+  // [GET] Obtiene un registro por su ID
+  // UI → UsuarioService.getById(7) → GET /api/usuarios/7 → JSON 
+  getById(id: number): Observable<Usuario> {
+    return this.http.get<Usuario>(`${this.apiUrl}/${id}`);
+  }
+
+    // [PUT] Actualiza un registro
+    // UI → UsuarioService.update(7, cambiosParciales) → PUT /api/usuarios/7
+    update(id: number, data: Partial<Usuario>): Observable<Usuario> {
+      return this.http.put<Usuario>(`${this.apiUrl}/${id}`, data);
+    }
+  
+    // [DELETE] Elimina un registro
+    // UI → UsuarioService.delete(7) → DELETE /api/usuarios/7
+    delete(id: number): Observable<void> {
+      return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    }
+
+
 
 }

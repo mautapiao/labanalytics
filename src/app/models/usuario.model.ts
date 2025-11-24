@@ -3,6 +3,8 @@
 // Modelos relacionados con Usuario, Registro y Autenticación
 // =========================================================
 
+import { RolModel } from "./rol.model";
+
 /**
  * Usuario completo (como viene del backend)
  * Usado en: respuestas del servidor, perfil de usuario
@@ -17,13 +19,14 @@ export interface Usuario {
   paterno: string;
   materno?: string;
   activo: boolean;
-  rolModel: Rol;
+  rolModel: RolModel;
   fechaCreacion?: string;
 }
 
 /**
  * Datos para registrar un nuevo usuario
- * Usado en: formulario de registro
+ * Usado en: formulario de registro por defecto se graba con perfil 2 
+ * se debe parametrizar ya que es una fk
  */
 export interface RegistroUsuario {
   email: string;
@@ -52,11 +55,4 @@ export interface ActualizarPerfil {
 }
 
 
-/**
- * Modelo del Rol de usuario
- */
-export interface Rol {
-  id: number;
-  nombre?: string;
-  descripcion?: string;
-}
+

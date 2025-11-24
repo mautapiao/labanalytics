@@ -2,15 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
-import { HttpClientModule } from '@angular/common/http';
 import { UsuarioService } from '../../services/usuario.service';
-import {  passwordMatchValidator } from '../../validators/varios.validator';
+import { passwordMatchValidator } from '../../validators/varios.validator';
 import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-registro',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, HttpClientModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './registro.component.html',
   styleUrl: './registro.component.scss'
 })
@@ -24,7 +23,7 @@ export class RegistroComponent implements OnInit {
     private fb: FormBuilder,
     private usuarioService: UsuarioService,
     private router: Router
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.inicializarFormulario();
@@ -112,11 +111,23 @@ export class RegistroComponent implements OnInit {
 
     // Preparar datos para enviar
     const usuarioData = {
-      ...this.registroForm.value,
+      ...this.registroForm.value, // copia todas las propiedades del formulario dentro del objeto usuarioData.
       rolModel: {
         id: 2 // e correjir por defecto todos rol 2
       }
     };
+
+    /**  la opcion 2 sin usar ... propagación
+    const usuarioData = {
+      nombre: this.registroForm.value.nombre,
+      apellido: this.registroForm.value.apellido,
+      email: this.registroForm.value.email,
+      password: this.registroForm.value.password,
+      rolModel: {
+        id: 2
+      }
+    };
+    */
 
     // Eliminar campo que no se envía al backend
     delete usuarioData.aceptarTerminos;
@@ -137,9 +148,9 @@ export class RegistroComponent implements OnInit {
       error: (error) => {
         this.isSubmitting = false;
         console.error('Error en registro:', error);
-        
+
         let mensajeError = 'No fue posible completar el registro. Si el problema persiste, contacte soporte.';
-        
+
         if (error.status === 400) {
           mensajeError = 'Datos inválidos. Verifica la información ingresada';
         } else if (error.status === 409) {
@@ -166,7 +177,7 @@ export class RegistroComponent implements OnInit {
 
   getErrorMessage(controlName: string): string {
     const control = this.registroForm.get(controlName);
-    
+
     if (control?.hasError('required')) {
       return 'Este campo es obligatorio';
     }
@@ -187,13 +198,13 @@ export class RegistroComponent implements OnInit {
     if (control?.hasError('dvInvalido')) {
       return 'Dígito verificador inválido';
     }
-    
+
     return '';
   }
 
   getPasswordMatchError(): string {
-    if (this.registroForm.hasError('passwordMismatch') && 
-        this.f['confirmarPassword'].touched) {
+    if (this.registroForm.hasError('passwordMismatch') &&
+      this.f['confirmarPassword'].touched) {
       return 'Las contraseñas no coinciden';
     }
     return '';
